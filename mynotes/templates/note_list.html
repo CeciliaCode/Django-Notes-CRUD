@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de notas</title>
+</head>
+<body>
+    <h1>Lista de notas</h1>
+    <ul>
+        {% for note in note_list %}
+            <li>
+                <a href="{% url 'mynotes:note_detail' note.pk %}">{{ note.title }}</a>
+                <br>
+                <small>Fecha de creación: {{ note.creation_date|date:"Y-m-d" }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+    <!-- Enlace para crear una nueva nota -->
+    <a href="{% url 'mynotes:note_create'%}">Crear nota</a>  <!-- No dejar espacio, si no hay argumentos. -->
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if note %}Editar nota{% else %}Crear nota{% endif %}</title>
+</head>
+<body>
+    <h1>{% if note %}Editar nota{% else %}Crear nota{% endif %}</h1> <!-- El modo de edición o creación cambia, según haya nota existente o no. -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="_method" value="{% if note %}PUT{% else %}POST{% endif %}"> <!-- El método cambia, según haya nota existente (PUT) o no. -->
+        <input type="submit" value="Guardar">
+    </form>
+</body>
+</html>

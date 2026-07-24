@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if request.resolver_match.url_name == 'note_delete' %}Eliminar nota{% else %}Detalle de nota{% endif %}</title>
+</head>
+<body>
+    <h1>{% if request.resolver_match.url_name == 'note_delete' %}Eliminar nota{% else %}Detalle de nota{% endif %}</h1>
+    <h2>{{ note.title }}</h2>
+    <p>{{ note.content }}</p>
+
+    <!-- Enlace para editar la nota -->
+    <a href="{% url 'mynotes:note_edit' note.pk %}">Editar nota</a>
+
+    <!-- Formulario para eliminar la nota -->
+    <form method="post" action="{% url 'mynotes:note_delete' note.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="post" value="true">
+        <input type="submit" value="Eliminar">
+    </form>
+
+    <!-- Enlace para volver a la lista principal  -->
+    <a href="{% url 'mynotes:note_list'%}">Volver</a>
+</body>
+</html>
